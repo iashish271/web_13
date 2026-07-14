@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Masquerade of Talat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Music Control -->
+  <div id="music-control" class="music-control hidden">
+    <div class="music-icon">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Fireworks Canvas -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- ===== CHAPTER 1: THE INVITATION ===== -->
+  <section id="chapter-1" class="chapter active">
+    <div class="chapter-bg" style="background-image: url('assets/ch1_invitation.jpg')"></div>
+    <div class="chapter-overlay"></div>
+    <div class="chapter-content">
+      <div class="invitation-text">
+        <p class="invite-line-1">You Have Been Invited...</p>
+        <p class="invite-line-2">To a Very Special Evening</p>
+        <h1 class="invite-title">The Masquerade Of Talat <span class="heart">&#10084;</span></h1>
+      </div>
+      <div class="envelope-container" id="envelope">
+        <div class="envelope-body">
+          <div class="wax-seal" id="wax-seal">
+            <div class="seal-icon">&#10084;</div>
+          </div>
+        </div>
+        <p class="tap-hint">Tap the seal to open</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 2: THE GRAND PALACE ===== -->
+  <section id="chapter-2" class="chapter">
+    <div class="chapter-bg palace-bg" style="background-image: url('assets/ch2_palace.jpg')"></div>
+    <div class="chapter-overlay palace-overlay"></div>
+    <div class="fog-layer"></div>
+    <div class="chapter-content palace-content">
+      <div class="gate-text">
+        <p class="welcome-text">Welcome To</p>
+        <h2 class="palace-title">The Celebration</h2>
+        <div class="gate-doors">
+          <div class="gate-left" id="gate-left"></div>
+          <div class="gate-right" id="gate-right"></div>
+        </div>
+        <p class="enter-hint" id="enter-hint">Enter the Palace</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 3: THE HALL OF ROSES ===== -->
+  <section id="chapter-3" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch3_roses.jpg')"></div>
+    <div class="chapter-overlay rose-overlay"></div>
+    <div class="chapter-content">
+      <h2 class="chapter-title rose-title">The Hall Of Roses</h2>
+      <p class="chapter-subtitle rose-subtitle">Each Rose Contains A Beautiful Wish For You.<br>Tap Them.</p>
+      <div class="rose-garden" id="rose-garden"></div>
+      <div class="wish-display" id="wish-display">
+        <p class="wish-text" id="wish-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 4: THE HALL OF MIRRORS ===== -->
+  <section id="chapter-4" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch4_mirrors.jpg')"></div>
+    <div class="chapter-overlay mirror-overlay"></div>
+    <div class="chapter-content">
+      <h2 class="chapter-title mirror-title">The Hall Of Mirrors</h2>
+      <p class="chapter-subtitle mirror-subtitle">Each Mirror Holds A Beautiful Memory.<br>Tap To Reveal.</p>
+      <div class="mirrors-container" id="mirrors-container">
+        <div class="mirror-card" data-index="0">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory1.jpg" alt="Memory 1">
+              <p class="memory-text">The Day Our Paths Crossed <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mirror-card" data-index="1">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory2.jpg" alt="Memory 2">
+              <p class="memory-text">Our First Adventure Together <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mirror-card" data-index="2">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory3.jpg" alt="Memory 3">
+              <p class="memory-text">Dancing Under The Stars <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mirror-card" data-index="3">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory4.jpg" alt="Memory 4">
+              <p class="memory-text">Watching Sunrises Together <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mirror-card" data-index="4">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory5.jpg" alt="Memory 5">
+              <p class="memory-text">Laughing In Flower Fields <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mirror-card" data-index="5">
+          <div class="mirror-frame">
+            <div class="mirror-surface"></div>
+            <div class="mirror-memory">
+              <img src="assets/memory6.jpg" alt="Memory 6">
+              <p class="memory-text">Countless Memories, Endless Love <span class="heart">&#10084;</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 5: THE ROYAL CELEBRATION ===== -->
+  <section id="chapter-5" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch5_celebration.jpg')"></div>
+    <div class="chapter-overlay celebration-overlay"></div>
+    <div class="chapter-content celebration-content">
+      <p class="celebrate-intro">It's Time To Celebrate <span class="heart">&#10084;</span></p>
+      <div class="number-container">
+        <div class="golden-number" id="golden-number">0</div>
+      </div>
+      <h2 class="birthday-text" id="birthday-text">HAPPY BIRTHDAY<br>TALAT <span class="heart">&#10084;</span></h2>
+      <div class="confetti-container" id="confetti-container"></div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 6: THE SECRET CHAMBER ===== -->
+  <section id="chapter-6" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch6_chamber.jpg')"></div>
+    <div class="chapter-overlay chamber-overlay"></div>
+    <div class="chapter-content">
+      <h2 class="chapter-title chamber-title">The Secret Chamber</h2>
+      <p class="chamber-subtitle">A Letter Hidden For You...</p>
+      <div class="letter-envelope" id="letter-envelope">
+        <div class="letter-wax-seal">
+          <div class="seal-heart">&#10084;</div>
+        </div>
+        <p class="letter-hint">Tap to open</p>
+      </div>
+      <div class="letter-paper" id="letter-paper">
+        <div class="letter-content" id="letter-content">
+          <p class="letter-greeting">My Dearest Talat,</p>
+          <p class="letter-line" data-line="0"></p>
+          <p class="letter-line" data-line="1"></p>
+          <p class="letter-line" data-line="2"></p>
+          <p class="letter-line" data-line="3"></p>
+          <p class="letter-line" data-line="4"></p>
+          <p class="letter-line" data-line="5"></p>
+          <p class="letter-line" data-line="6"></p>
+          <p class="letter-line" data-line="7"></p>
+          <p class="letter-line" data-line="8"></p>
+          <p class="letter-line" data-line="9"></p>
+          <p class="letter-line" data-line="10"></p>
+          <p class="letter-line" data-line="11"></p>
+          <p class="letter-closing">Forever Yours,</p>
+          <p class="letter-signature">Ashish <span class="heart">&#10084;</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 7: THE DANCE OF STARS ===== -->
+  <section id="chapter-7" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch7_stars.jpg')"></div>
+    <div class="chapter-overlay stars-overlay"></div>
+    <div class="starfield" id="starfield"></div>
+    <div class="lanterns-container" id="lanterns-container"></div>
+    <div class="chapter-content stars-content">
+      <h2 class="chapter-title stars-title">The Dance Of Stars</h2>
+      <p class="stars-subtitle">Look Up <span class="heart">&#10084;</span></p>
+      <div class="constellation-message" id="constellation-message">
+        <p>You Shine Brighter</p>
+        <p>Than Every Star</p>
+        <p>In The Sky <span class="heart">&#10084;</span></p>
+      </div>
+      <p class="stars-footer">Every Star Above Knows Your Name Tonight</p>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 8: THE ROYAL GARDEN ===== -->
+  <section id="chapter-8" class="chapter">
+    <div class="chapter-bg" style="background-image: url('assets/ch8_garden.jpg')"></div>
+    <div class="chapter-overlay garden-overlay"></div>
+    <div class="fireflies-container" id="fireflies-container"></div>
+    <div class="chapter-content garden-content">
+      <h2 class="chapter-title garden-title">The Royal Garden</h2>
+      <div class="garden-messages">
+        <p class="garden-line-1">Just Like These Flowers</p>
+        <p class="garden-line-2">Bloom For You...</p>
+        <p class="garden-line-3">My Heart Smiles Every Time</p>
+        <p class="garden-line-4">I Think Of You <span class="heart">&#10084;</span></p>
+      </div>
+      <p class="garden-footer">May Your Life Always Be As Beautiful As This Garden</p>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 9: THE CORONATION ===== -->
+  <section id="chapter-9" class="chapter">
+    <div class="chapter-bg coronation-bg" id="coronation-bg"></div>
+    <div class="chapter-overlay coronation-overlay"></div>
+    <div class="petal-rain" id="petal-rain"></div>
+    <div class="chapter-content coronation-content">
+      <h2 class="coronation-title">The Coronation <span class="heart">&#10084;</span></h2>
+      <div class="crown-container">
+        <img src="assets/crown.png" alt="Royal Crown" class="crown-image" id="crown-image">
+        <div class="crown-glow" id="crown-glow"></div>
+      </div>
+      <h3 class="crown-name" id="crown-name">TALAT <span class="heart">&#10084;</span></h3>
+      <div class="final-messages" id="final-messages">
+        <p class="final-happy">Happy 19th Birthday</p>
+        <p class="final-thanks">Thank You For Existing <span class="heart">&#10084;</span></p>
+        <p class="final-love">Love, Ashish <span class="heart">&#10084;</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POST CREDITS ===== -->
+  <section id="chapter-10" class="chapter">
+    <div class="post-credits-bg"></div>
+    <div class="chapter-content post-credits-content">
+      <div class="final-rose-container">
+        <img src="assets/single_rose.png" alt="A Single Rose" class="final-rose">
+      </div>
+      <div class="final-quote">
+        <p class="quote-line-1">"Some people don't need</p>
+        <p class="quote-line-2">a crown to be special."</p>
+        <p class="quote-heart">&#10084;</p>
+      </div>
+      <p class="fade-text" id="fade-text">The Masquerade Of Talat</p>
+    </div>
+  </section>
+
+  <!-- Chapter Navigation Dots -->
+  <div class="nav-dots" id="nav-dots">
+    <span class="dot active" data-chapter="1"></span>
+    <span class="dot" data-chapter="2"></span>
+    <span class="dot" data-chapter="3"></span>
+    <span class="dot" data-chapter="4"></span>
+    <span class="dot" data-chapter="5"></span>
+    <span class="dot" data-chapter="6"></span>
+    <span class="dot" data-chapter="7"></span>
+    <span class="dot" data-chapter="8"></span>
+    <span class="dot" data-chapter="9"></span>
+    <span class="dot" data-chapter="10"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1441 @@
+/* ============================================
+   THE MASQUERADE OF TALAT - COMPLETE STYLES
+   ============================================ */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0A0A0C;
+  font-family: 'Playfair Display', serif;
+  color: #F5F5DC;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- CANVAS LAYERS ---- */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#fireworks-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#fireworks-canvas.active {
+  opacity: 1;
+}
+
+/* ---- MUSIC CONTROL ---- */
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: musicFloat 3s ease-in-out infinite;
+}
+
+.music-control.hidden {
+  display: none;
+}
+
+.music-control:hover {
+  background: rgba(212, 175, 55, 0.3);
+  transform: scale(1.1);
+}
+
+.music-control.playing .bar {
+  animation: musicBar 0.8s ease-in-out infinite alternate;
+}
+
+.music-control.playing .bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-control.playing .bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.music-icon {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.bar {
+  width: 3px;
+  background: #D4AF37;
+  border-radius: 2px;
+}
+
+.bar:nth-child(1) { height: 8px; }
+.bar:nth-child(2) { height: 14px; }
+.bar:nth-child(3) { height: 10px; }
+
+@keyframes musicBar {
+  0% { height: 5px; }
+  100% { height: 18px; }
+}
+
+@keyframes musicFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ---- CHAPTER SYSTEM ---- */
+.chapter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  z-index: 1;
+}
+
+.chapter.active {
+  opacity: 1;
+  pointer-events: all;
+  z-index: 10;
+}
+
+.chapter-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.1);
+  transition: transform 8s ease;
+}
+
+.chapter.active .chapter-bg {
+  transform: scale(1);
+}
+
+.chapter-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,10,12,0.3) 0%, rgba(10,10,12,0.1) 40%, rgba(10,10,12,0.6) 100%);
+  z-index: 1;
+}
+
+.chapter-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ---- NAVIGATION DOTS ---- */
+.nav-dots {
+  position: fixed;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3000;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #D4AF37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  transform: scale(1.3);
+}
+
+/* ---- COMMON TEXT STYLES ---- */
+.heart {
+  color: #DC143C;
+  display: inline-block;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.15); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+  40% { transform: scale(1); }
+}
+
+.chapter-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #D4AF37;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 2px 4px rgba(0,0,0,0.8);
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease 0.3s;
+}
+
+.chapter.active .chapter-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chapter-subtitle {
+  font-size: 14px;
+  color: #F5F5DC;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease 0.5s;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  letter-spacing: 1px;
+}
+
+.chapter.active .chapter-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   CHAPTER 1: THE INVITATION
+   ============================================ */
+.invitation-text {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.invite-line-1 {
+  font-size: 18px;
+  color: #F5F5DC;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeInDown 1.5s ease 0.5s forwards;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.invite-line-2 {
+  font-size: 14px;
+  color: #B8860B;
+  margin-top: 12px;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeInDown 1.5s ease 2s forwards;
+}
+
+.invite-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  background: linear-gradient(to right, #FFF8DC, #D4AF37, #FFD700, #D4AF37, #FFF8DC);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite, fadeInDown 1.5s ease 3.5s both;
+  margin-top: 16px;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Envelope */
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: envelopeFloat 3s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(1deg); }
+  75% { transform: translateY(-5px) rotate(-1deg); }
+}
+
+.envelope-body {
+  width: 160px;
+  height: 100px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 50%, #D4AF37 100%);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4), 0 0 60px rgba(212, 175, 55, 0.2);
+}
+
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(135deg, #E5C100 0%, #D4AF37 100%);
+  clip-path: polygon(0 0, 50% 60px, 100% 0);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.envelope-container.open .envelope-body::before {
+  transform: rotateX(180deg);
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, #DC143C 0%, #8B0000 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.6), 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.wax-seal.broken {
+  animation: sealBreak 0.6s ease forwards;
+}
+
+@keyframes sealBreak {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  30% { transform: translate(-50%, -50%) scale(1.3); }
+  60% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+.seal-icon {
+  font-size: 20px;
+  color: #FFD700;
+}
+
+.tap-hint {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(245, 245, 220, 0.6);
+  letter-spacing: 2px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Seal burst particles */
+.seal-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #DC143C;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sealParticle 1s ease forwards;
+}
+
+@keyframes sealParticle {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* White flash transition */
+.flash-transition {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 5000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash-transition.active {
+  animation: flashWhite 1.5s ease forwards;
+}
+
+@keyframes flashWhite {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============================================
+   CHAPTER 2: THE GRAND PALACE
+   ============================================ */
+.palace-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.4) 0%, rgba(10,10,12,0.1) 30%, rgba(10,10,12,0.7) 80%, rgba(10,10,12,0.95) 100%);
+}
+
+.fog-layer {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  animation: fogMove 20s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes fogMove {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(10%); }
+}
+
+.palace-content {
+  justify-content: flex-end;
+  padding-bottom: 15vh;
+}
+
+.gate-text {
+  text-align: center;
+}
+
+.welcome-text {
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #D4AF37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease 0.5s;
+}
+
+.palace-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: #F5F5DC;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.6), 0 2px 8px rgba(0,0,0,0.9);
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease 0.8s;
+}
+
+.chapter.active .welcome-text,
+.chapter.active .palace-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gate-doors {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gate-left, .gate-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.7) 100%);
+  transition: transform 3s ease;
+}
+
+.gate-left {
+  left: 0;
+  transform: translateX(0);
+}
+
+.gate-right {
+  right: 0;
+  background: linear-gradient(-90deg, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.7) 100%);
+  transform: translateX(0);
+}
+
+.gate-left.open {
+  transform: translateX(-100%);
+}
+
+.gate-right.open {
+  transform: translateX(100%);
+}
+
+.enter-hint {
+  margin-top: 30px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #D4AF37;
+  cursor: pointer;
+  opacity: 0;
+  animation: pulse 2s ease-in-out infinite;
+  transition: opacity 1s ease 2s;
+}
+
+.chapter.active .enter-hint {
+  opacity: 1;
+}
+
+/* ============================================
+   CHAPTER 3: THE HALL OF ROSES
+   ============================================ */
+.rose-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.3) 0%, rgba(10,10,12,0.2) 50%, rgba(10,10,12,0.6) 100%);
+}
+
+.rose-title {
+  margin-top: -40px;
+}
+
+.rose-garden {
+  position: absolute;
+  inset: 0;
+  pointer-events: all;
+  z-index: 3;
+}
+
+.rose-item {
+  position: absolute;
+  font-size: 28px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  animation: roseFloat var(--float-duration) ease-in-out infinite;
+  animation-delay: var(--float-delay);
+  filter: drop-shadow(0 0 5px rgba(220, 20, 60, 0.4));
+  user-select: none;
+}
+
+.rose-item:hover {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 15px rgba(220, 20, 60, 0.8));
+}
+
+.rose-item.blooming {
+  animation: roseBloom 1.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes roseFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+  50% { transform: translateY(-20px) rotate(calc(var(--rot) + 10deg)); }
+}
+
+@keyframes roseBloom {
+  0% { transform: scale(1); filter: brightness(1); }
+  30% { transform: scale(2); filter: brightness(1.5) drop-shadow(0 0 30px gold); }
+  60% { transform: scale(2.2); filter: brightness(2) drop-shadow(0 0 50px gold); }
+  100% { transform: scale(0); opacity: 0; filter: brightness(3); }
+}
+
+.wish-display {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 12, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 320px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.6s ease;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.wish-display.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.wish-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #D4AF37;
+  line-height: 1.6;
+}
+
+/* ============================================
+   CHAPTER 4: THE HALL OF MIRRORS
+   ============================================ */
+.mirror-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.5) 0%, rgba(10,10,12,0.3) 50%, rgba(10,10,12,0.7) 100%);
+}
+
+.mirrors-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.mirror-card {
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  perspective: 600px;
+}
+
+.mirror-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #D4AF37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), inset 0 0 30px rgba(0,0,0,0.5);
+  transition: all 0.4s ease;
+}
+
+.mirror-frame:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3);
+  transform: scale(1.03);
+}
+
+.mirror-surface {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,200,220,0.3) 0%, rgba(150,150,170,0.1) 50%, rgba(200,200,220,0.3) 100%);
+  z-index: 2;
+  transition: opacity 0.8s ease;
+}
+
+.mirror-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.03) 2px,
+    rgba(255,255,255,0.03) 4px
+  );
+}
+
+.mirror-card.revealed .mirror-surface {
+  opacity: 0;
+}
+
+.mirror-memory {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s;
+}
+
+.mirror-card.revealed .mirror-memory {
+  opacity: 1;
+}
+
+.mirror-memory img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.memory-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  font-size: 11px;
+  color: #D4AF37;
+  text-align: center;
+}
+
+.mirror-card.revealed .mirror-frame {
+  animation: mirrorGlow 1s ease;
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.8), inset 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+@keyframes mirrorGlow {
+  0% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 60px rgba(212, 175, 55, 1), 0 0 100px rgba(212, 175, 55, 0.5); }
+  100% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.8); }
+}
+
+/* ============================================
+   CHAPTER 5: THE ROYAL CELEBRATION
+   ============================================ */
+.celebration-overlay {
+  background: radial-gradient(ellipse at center, rgba(10,10,12,0.3) 0%, rgba(10,10,12,0.7) 100%);
+}
+
+.celebration-content {
+  text-align: center;
+}
+
+.celebrate-intro {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #D4AF37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 1s ease 0.3s;
+}
+
+.chapter.active .celebrate-intro {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.number-container {
+  margin: 20px 0;
+}
+
+.golden-number {
+  font-family: 'Great Vibes', cursive;
+  font-size: 140px;
+  background: linear-gradient(to bottom, #FFF8DC, #D4AF37, #B8860B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 1s ease;
+}
+
+.chapter.active .golden-number {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.birthday-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  color: #F5F5DC;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 2px 8px rgba(0,0,0,0.9);
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 1.5s ease 1s;
+}
+
+.chapter.active .birthday-text {
+  opacity: 1;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg) translateX(var(--drift)); opacity: 0; }
+}
+
+/* ============================================
+   CHAPTER 6: THE SECRET CHAMBER
+   ============================================ */
+.chamber-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.6) 0%, rgba(10,10,12,0.4) 50%, rgba(10,10,12,0.8) 100%);
+}
+
+.chamber-title {
+  margin-top: -60px;
+}
+
+.chamber-subtitle {
+  font-size: 14px;
+  color: #B8860B;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease 0.5s;
+}
+
+.chapter.active .chamber-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Candle flicker effect */
+.chamber-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 80%, rgba(255, 147, 41, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 70%, rgba(255, 147, 41, 0.05) 0%, transparent 40%);
+  animation: candleFlicker 4s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  0% { opacity: 0.6; }
+  25% { opacity: 1; }
+  50% { opacity: 0.8; }
+  75% { opacity: 1.1; }
+  100% { opacity: 0.7; }
+}
+
+/* Letter Envelope */
+.letter-envelope {
+  width: 180px;
+  height: 120px;
+  background: linear-gradient(135deg, #C4A265 0%, #A08040 50%, #C4A265 100%);
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(196, 162, 101, 0.3);
+  transition: all 0.6s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.chapter.active .letter-envelope {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.8s;
+}
+
+.letter-envelope::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(135deg, #D4B876 0%, #C4A265 100%);
+  clip-path: polygon(0 0, 50% 70px, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.letter-envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.letter-wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -20%);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #DC143C 0%, #8B0000 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.seal-heart {
+  font-size: 18px;
+  color: #FFD700;
+}
+
+.letter-hint {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(245, 245, 220, 0.5);
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+/* Letter Paper */
+.letter-paper {
+  display: none;
+  width: 90%;
+  max-width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, #F5E6C8 0%, #E8D5A3 100%);
+  border-radius: 8px;
+  padding: 30px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 60px rgba(139, 69, 19, 0.1);
+  position: relative;
+  animation: letterUnfold 1.2s ease forwards;
+}
+
+.letter-paper.show {
+  display: block;
+}
+
+@keyframes letterUnfold {
+  0% { transform: scaleY(0) rotateX(45deg); opacity: 0; }
+  100% { transform: scaleY(1) rotateX(0); opacity: 1; }
+}
+
+.letter-content {
+  color: #3D2817;
+  font-family: 'Great Vibes', cursive;
+}
+
+.letter-greeting {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #5C3D1E;
+}
+
+.letter-line {
+  font-size: 18px;
+  line-height: 1.8;
+  min-height: 32px;
+  position: relative;
+}
+
+.letter-line.typing::after {
+  content: '|';
+  position: absolute;
+  right: -4px;
+  animation: cursorBlink 0.7s step-end infinite;
+  color: #5C3D1E;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.letter-closing {
+  font-size: 20px;
+  margin-top: 24px;
+  color: #5C3D1E;
+}
+
+.letter-signature {
+  font-size: 26px;
+  color: #8B0000;
+  margin-top: 8px;
+}
+
+/* ============================================
+   CHAPTER 7: THE DANCE OF STARS
+   ============================================ */
+.stars-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.2) 0%, rgba(10,10,12,0.4) 100%);
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255,255,255,0.8);
+  animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: var(--min-opacity); transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px rgba(255,255,255,1); }
+}
+
+.lanterns-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lantern {
+  position: absolute;
+  width: 20px;
+  height: 28px;
+  background: radial-gradient(ellipse at center, rgba(255, 200, 100, 0.9) 0%, rgba(255, 140, 50, 0.6) 60%, transparent 100%);
+  border-radius: 40% 40% 50% 50%;
+  box-shadow: 0 0 20px rgba(255, 180, 80, 0.6), 0 0 40px rgba(255, 140, 50, 0.3);
+  animation: lanternRise var(--rise-duration) linear forwards;
+}
+
+@keyframes lanternRise {
+  0% { transform: translateY(0) translateX(0); opacity: 1; }
+  25% { transform: translateY(-25vh) translateX(10px); }
+  50% { transform: translateY(-50vh) translateX(-5px); }
+  75% { transform: translateY(-75vh) translateX(8px); opacity: 0.8; }
+  100% { transform: translateY(-110vh) translateX(0); opacity: 0; }
+}
+
+.stars-content {
+  text-align: center;
+}
+
+.stars-title {
+  margin-top: -40px;
+}
+
+.stars-subtitle {
+  font-size: 18px;
+  color: #F5F5DC;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  opacity: 0;
+  transition: all 1s ease 0.5s;
+}
+
+.chapter.active .stars-subtitle {
+  opacity: 1;
+}
+
+.constellation-message {
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.5s ease 1s;
+}
+
+.chapter.active .constellation-message {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.constellation-message p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  color: #D4AF37;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  line-height: 1.5;
+}
+
+.stars-footer {
+  position: absolute;
+  bottom: 60px;
+  font-size: 13px;
+  color: rgba(245, 245, 220, 0.7);
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 1.5s ease 1.5s;
+}
+
+.chapter.active .stars-footer {
+  opacity: 1;
+}
+
+/* ============================================
+   CHAPTER 8: THE ROYAL GARDEN
+   ============================================ */
+.garden-overlay {
+  background: linear-gradient(to bottom, rgba(10,10,12,0.3) 0%, rgba(10,10,12,0.2) 50%, rgba(10,10,12,0.5) 100%);
+}
+
+.fireflies-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(200, 255, 150, 1) 0%, rgba(150, 255, 100, 0.5) 50%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(200, 255, 150, 0.8), 0 0 20px rgba(150, 255, 100, 0.4);
+  animation: fireflyGlow 2s ease-in-out infinite alternate, fireflyMove var(--move-duration) ease-in-out infinite;
+}
+
+@keyframes fireflyGlow {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes fireflyMove {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(30px, -20px); }
+  50% { transform: translate(-20px, -40px); }
+  75% { transform: translate(15px, -15px); }
+}
+
+.garden-content {
+  text-align: center;
+}
+
+.garden-title {
+  margin-top: -30px;
+}
+
+.garden-messages {
+  margin-top: 30px;
+}
+
+.garden-messages p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #E8D5F2;
+  text-shadow: 0 0 15px rgba(200, 150, 255, 0.5), 0 2px 4px rgba(0,0,0,0.8);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.garden-line-1 { transition: all 1s ease 0.5s; }
+.garden-line-2 { transition: all 1s ease 0.8s; font-size: 32px !important; color: #D4AF37 !important; }
+.garden-line-3 { transition: all 1s ease 1.1s; }
+.garden-line-4 { transition: all 1s ease 1.4s; }
+
+.chapter.active .garden-messages p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.garden-footer {
+  position: absolute;
+  bottom: 60px;
+  font-size: 13px;
+  color: rgba(232, 213, 242, 0.7);
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 1.5s ease 1.8s;
+}
+
+.chapter.active .garden-footer {
+  opacity: 1;
+}
+
+/* ============================================
+   CHAPTER 9: THE CORONATION
+   ============================================ */
+.coronation-bg {
+  background: radial-gradient(ellipse at center, #1A1000 0%, #0A0A0C 60%, #000 100%);
+}
+
+.coronation-overlay {
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, rgba(10, 10, 12, 0.6) 70%);
+}
+
+.petal-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  25% { transform: translateY(25vh) rotate(90deg) translateX(20px); }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); }
+  75% { transform: translateY(75vh) rotate(270deg) translateX(15px); opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0; }
+}
+
+.coronation-content {
+  text-align: center;
+}
+
+.coronation-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #D4AF37;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  margin-top: -20px;
+  opacity: 0;
+  transition: all 1s ease 0.3s;
+}
+
+.chapter.active .coronation-title {
+  opacity: 1;
+}
+
+.crown-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 20px auto;
+}
+
+.crown-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: crownFloat 4s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.crown-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+}
+
+.crown-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  background: linear-gradient(to right, #FFF8DC, #D4AF37, #FFD700, #D4AF37, #FFF8DC);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1.5s ease 0.8s;
+}
+
+.chapter.active .crown-name {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.final-messages {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.final-messages p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px;
+  color: #F5F5DC;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  margin: 8px 0;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.final-happy { transition: all 1s ease 1.2s; font-size: 28px !important; color: #D4AF37 !important; }
+.final-thanks { transition: all 1s ease 1.6s; }
+.final-love { transition: all 1s ease 2s; font-size: 20px !important; color: #B8860B !important; }
+
+.chapter.active .final-messages p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   POST CREDITS
+   ============================================ */
+#chapter-10 .post-credits-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0A0A0C 0%, #000 100%);
+}
+
+.post-credits-content {
+  text-align: center;
+}
+
+.final-rose-container {
+  margin-bottom: 30px;
+  animation: roseFloatSlow 4s ease-in-out infinite;
+}
+
+@keyframes roseFloatSlow {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+.final-rose {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(220, 20, 60, 0.5));
+}
+
+.final-quote {
+  margin-bottom: 40px;
+}
+
+.final-quote p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  color: #D4AF37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.quote-line-1 { transition: all 1.5s ease 0.5s; }
+.quote-line-2 { transition: all 1.5s ease 0.9s; }
+.quote-heart { transition: all 1.5s ease 1.3s; font-size: 40px !important; color: #DC143C !important; margin-top: 10px; }
+
+.chapter.active .final-quote p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-text {
+  position: absolute;
+  bottom: 40px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: rgba(212, 175, 55, 0.4);
+  opacity: 0;
+  transition: opacity 2s ease 2s;
+}
+
+.chapter.active .fade-text {
+  opacity: 1;
+}
+
+/* ============================================
+   FLOATING PARTICLES (CSS-based backup)
+   ============================================ */
+.floating-particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: rgba(212, 175, 55, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp linear infinite;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(var(--drift)); opacity: 0; }
+}
+
+/* ============================================
+   SPARKLE EFFECT
+   ============================================ */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkleAnim 1s ease forwards;
+  box-shadow: 0 0 6px white, 0 0 12px #D4AF37;
+}
+
+@keyframes sparkleAnim {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  50% { transform: translate(var(--tx, 0), var(--ty, 0)) scale(1.5); opacity: 0.8; }
+  100% { transform: translate(var(--tx, 0), var(--ty, 0)) scale(0); opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-height: 700px) {
+  .chapter-title { font-size: 32px; }
+  .invite-title { font-size: 30px; }
+  .palace-title { font-size: 40px; }
+  .golden-number { font-size: 100px; }
+  .birthday-text { font-size: 28px; }
+  .crown-container { width: 160px; height: 160px; }
+  .crown-name { font-size: 36px; }
+  .mirrors-container { gap: 10px; }
+  .letter-paper { padding: 20px 16px; max-height: 65vh; }
+  .letter-line { font-size: 15px; min-height: 27px; }
+}
+
+@media (max-height: 600px) {
+  .envelope-body { width: 130px; height: 85px; }
+  .wax-seal { width: 36px; height: 36px; }
+  .chapter-title { font-size: 28px; }
+  .golden-number { font-size: 80px; }
+  .crown-container { width: 130px; height: 130px; }
+}
+
+/* Scrollbar hide */
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
